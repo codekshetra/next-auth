@@ -14,9 +14,26 @@ datasource db {
 }
 
 model User {
-  id           String  @id @default(uuid())
-  email        String  @unique
+  id           String   @id @default(uuid()) // primary key
+  email        String   @unique
   name         String?
   profileImage String?
   createdAt    DateTime @default(now())
+  posts        Post[] // A user can have multiple posts  one to many relation
+}
+
+model Post {
+  id          String @id @default(uuid())
+  title       String
+  description String
+  likes       Int    @default(0)
+
+  userId String // foreign Key
+
+  // This is a Prisma-level relation, Lets you do: post.user.name
+  // Enables
+  // include: { user: true }
+  // connect, disconnect
+  // Type safety
+  user User @relation(fields: [userId], references: [id])
 }
